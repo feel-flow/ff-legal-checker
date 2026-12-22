@@ -1,0 +1,20 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "ff-legal-checker",
+  "description": "IT・システム開発の契約書を、結ぶ前にAIと一緒に点検する plugin ff-legal-checker を配布する公開マーケットプレイス",
+  "owner": {
+    "name": "FeelFlow Inc.",
+    "email": "futoshi@feelflow.co.jp"
+  },
+  "plugins": [
+    {
+      "name": "ff-legal-checker",
+      "description": "IT・システム開発の契約書を、IPAのモデル契約、取適法（旧・下請法）、フリーランス法、デジタル庁などのガイドラインと見比べ、あいまい・不公平・不足している条項を、理由・修正案・出典つきで示すチェック補助。弁護士の代わりではなく、争いになっている案件は扱わない。",
+      "author": {
+        "name": "FeelFlow Inc."
+      },
+      "category": "consulting",
+      "source": "./plugins/ff-legal-checker"
+    }
+  ]
+}

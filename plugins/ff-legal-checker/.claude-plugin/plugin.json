@@ -1,0 +1,21 @@
+{
+  "name": "ff-legal-checker",
+  "version": "0.1.0",
+  "description": "IT・システム開発の契約書を、結ぶ前に一緒に点検するプラグイン。スキル legal-checker が、業務委託・請負・準委任・アジャイル・SES・SaaS・NDA・AI開発の契約書や発注書を、IPAのモデル契約、取適法（旧・下請法）、フリーランス法、デジタル庁などのガイドラインと見比べ、あいまい・不公平・不足している条項を、理由・修正案・出典つきで示す。発注側と受注側の双方が納得できる契約を目指す。弁護士の代わりではなく、争いになっている案件は扱わない。",
+  "author": {
+    "name": "FeelFlow Inc.",
+    "email": "futoshi@feelflow.co.jp"
+  },
+  "repository": "https://github.com/feel-flow/ff-legal-checker",
+  "license": "Apache-2.0",
+  "keywords": [
+    "contract",
+    "contract-review",
+    "legal",
+    "japanese-law",
+    "software-development",
+    "ipa",
+    "nda",
+    "skill"
+  ]
+}
