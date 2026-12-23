@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 
@@ -177,4 +177,21 @@ test('公開リポジトリの表紙の README も、弁護士でないことと
   assert.doesNotMatch(front, /完全無料|見落としゼロ|適法確認済み|お墨付き|弁護士不要/)
   assert.match(front, /claude plugin marketplace add feel-flow\/ff-legal-checker/)
   assert.match(front, /claude plugin install ff-legal-checker@ff-legal-checker/)
+  // プラグインの README が、この見出しへリンクしている。
+  assert.match(front, /^## 見ている法律と資料$/m)
+  // 公開時は、雛形・plugins/・プラグインの LICENSE の写しが、同じルートに並ぶ。
+  // それ以外の管理元のファイルは公開されないので、リンク先として認めない。
+  const resolve = (target) => {
+    if (target === 'LICENSE') return join(ROOT, 'LICENSE')
+    if (target.startsWith('plugins/ff-legal-checker/')) return join(ROOT, '..', '..', target)
+    return join(dirname(path), target)
+  }
+  const targets = [...front.matchAll(/\]\((?!https?:|#)([^)#]+)[^)]*\)/g)].map((match) => match[1])
+  assert.ok(targets.length > 0, '表紙の README に相対リンクが見つからない')
+  for (const target of targets) assert.ok(existsSync(resolve(target)), `表紙の README -> ${target}`)
+})
+
+test('README の「監修は受けていません」の版は、plugin.json と同じ', () => {
+  const { version } = JSON.parse(read('.claude-plugin', 'plugin.json'))
+  assert.ok(readme.includes(`弁護士による監修は受けていません（v${version} 時点）`), `README の版が ${version} ではない`)
 })
