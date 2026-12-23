@@ -66,7 +66,11 @@ claude plugin marketplace add feel-flow/ff-legal-checker
 claude plugin install ff-legal-checker@ff-legal-checker
 ```
 
-### Codex CLI
+### Codex（動作未確認）
+
+いまサポートしているのは Claude です。**Codex CLI でも Codex アプリでも、動作はまだ確かめていません。** 契約書の点検には、上の Claude の手順をお使いください。
+
+Codex CLI で試す場合のコマンドは次のとおりです。Codex アプリでの入れ方は、まだご案内できません。
 
 ```bash
 codex plugin marketplace add feel-flow/ff-legal-checker
@@ -124,7 +128,7 @@ Claude Code や Cowork で直接呼ぶときは `/ff-legal-checker:legal-checker
 
 - 結果は、一般的な情報と公的資料との見比べをもとにしたAIの参考メモで、法的助言ではありません。見落としや誤りがありえ、正確さ・完全さは保証できません
 - 最終的な判断はご自身で行い、金額や影響の大きい契約は、結ぶ前に弁護士へ確認してください
-- 弁護士による監修は受けていません（v0.1.2 時点）
+- 弁護士による監修は受けていません（v0.1.3 時点）
 - 法令・ガイドライン・IPAの資料は、このプラグインが使う箇所を原文と照合しました（2026年12月22日時点）。全文を読んだとは限りません。裁判例3件のうち2件は、判決文ではなく判例解説で確認しています。資料ごとの確認範囲は、[出典の台帳](skills/legal-checker/references/sources.md)の「確認」欄に書いています
 - 制度や資料は変わります。条文・金額・期限は、使う前に公式ページの最新版でも確かめてください
 

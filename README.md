@@ -66,7 +66,9 @@ claude plugin marketplace add feel-flow/ff-legal-checker
 claude plugin install ff-legal-checker@ff-legal-checker
 ```
 
-claude.ai と Codex CLI での入れ方は、[くわしい説明](plugins/ff-legal-checker/README.md#使い始める)をご覧ください。
+claude.ai での入れ方は、[くわしい説明](plugins/ff-legal-checker/README.md#使い始める)をご覧ください。
+
+いまサポートしているのは Claude です。Codex CLI と Codex アプリでは、動作をまだ確かめていません。Codex CLI で試す場合のコマンドも、上の「くわしい説明」のページにあります。
 
 ## 使い方
 
